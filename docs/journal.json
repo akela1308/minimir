@@ -72,8 +72,8 @@
   20,
   40
  ],
- "built_at": "2026-12-04T03:16:03Z",
- "commit": "9f71783",
+ "built_at": "2026-12-05T10:46:58Z",
+ "commit": "64dab8b",
  "population_metric": {
   "metric": "mi",
   "n_seeds": 56,
