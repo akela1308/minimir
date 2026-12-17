@@ -1,0 +1,7 @@
+702 169s {'D_L1': True, 'C_L1': True, 'P_L1': True, 'Y_L1': True, 'D_L2.5': True, 'C_L2.5': True, 'P_L2.5': True, 'Y_L2.5': True, 'D_L4': True, 'C_L4': True, 'P_L4': True, 'Y_L4': True}
+701 182s {'D_L1': True, 'C_L1': True, 'P_L1': True, 'Y_L1': True, 'D_L2.5': True, 'C_L2.5': True, 'P_L2.5': True, 'Y_L2.5': True, 'D_L4': True, 'C_L4': True, 'P_L4': True, 'Y_L4': True}
+703 59s {'D_L1': False, 'C_L1': False, 'P_L1': False, 'Y_L1': False, 'D_L2.5': False, 'C_L2.5': False, 'P_L2.5': False, 'Y_L2.5': False, 'D_L4': True, 'C_L4': True, 'P_L4': True, 'Y_L4': True}
+704 158s {'D_L1': True, 'C_L1': True, 'P_L1': True, 'Y_L1': True, 'D_L2.5': True, 'C_L2.5': True, 'P_L2.5': True, 'Y_L2.5': True, 'D_L4': True, 'C_L4': True, 'P_L4': True, 'Y_L4': True}
+705 179s {'D_L1': True, 'C_L1': True, 'P_L1': True, 'Y_L1': True, 'D_L2.5': True, 'C_L2.5': True, 'P_L2.5': True, 'Y_L2.5': True, 'D_L4': True, 'C_L4': True, 'P_L4': True, 'Y_L4': True}
+706 134s {'D_L1': True, 'C_L1': True, 'P_L1': True, 'Y_L1': True, 'D_L2.5': True, 'C_L2.5': True, 'P_L2.5': True, 'Y_L2.5': True, 'D_L4': True, 'C_L4': True, 'P_L4': True, 'Y_L4': True}
+707 148s {'D_L1': True, 'C_L1': True, 'P_L1': True, 'Y_L1': True, 'D_L2.5': True, 'C_L2.5': True, 'P_L2.5': True, 'Y_L2.5': True, 'D_L4': True, 'C_L4': True, 'P_L4': True, 'Y_L4': True}

@@ -72,6 +72,14 @@ class Engine:
         self.other_mark_reads = 0
         self.action_counts = np.zeros(N_ACTIONS, dtype=np.int64)
         self.extinct_at = None
+        # опыт «защищённое детство» (17.12.2026): учёт добавленной энергии и
+        # связанный контроль. child_injected[k] = сколько энергии добавила защита
+        # на k-м тике после включения. yoked_schedule: та же последовательность,
+        # записанная в другой копии мира, раздаётся поровну всем живым
+        # (та же энергия, но не молодым, а всем). По умолчанию выключено.
+        self.child_injected = []
+        self.yoked_schedule = None
+        self.yoked_given = []
         # этап B: точность еды (укусы питательного / всех укусов)
         self.eat_good = 0
         self.eat_bad = 0
@@ -432,6 +440,14 @@ class Engine:
             flip = self.rng.random(ids.size) < self.cfg.action_noise
             k = N_ACTIONS if self.social_active else N_ACTIONS - 3
             act = np.where(flip, self.rng.integers(0, k, ids.size), act)
+        if self.cfg.child_action_noise > 0 and (
+                self.cfg.child_protect_until <= 0 or self.tick < self.cfg.child_protect_until):
+            # 17.12.2026: исследование только в детстве. Молодые (не старше
+            # child_explore_ticks) с этой вероятностью делают случайное действие.
+            young = self.pop.age[ids] <= self.cfg.child_explore_ticks
+            flip = young & (self.rng.random(ids.size) < self.cfg.child_action_noise)
+            k = N_ACTIONS if self.social_active else N_ACTIONS - 3
+            act = np.where(flip, self.rng.integers(0, k, ids.size), act)
         return act
 
     def _apply(self, ids, act, partner, crowd=None):
@@ -741,10 +757,43 @@ class Engine:
             dE = np.where(np.abs(dE) < self.cfg.taste_deadzone, 0.0, dE)
             mod = np.clip(dE / 2.0, -1.0, 1.0).astype(np.float32)
             upd = pop.taste_lr[ids] * mod * self._taste_pre * self._taste_post
+            if self.cfg.adult_lr_factor != 1.0:
+                # 17.12.2026: пластичность падает с возрастом. Старше
+                # plastic_ticks скорость умножается на adult_lr_factor.
+                old = pop.age[ids] > self.cfg.plastic_ticks
+                upd = np.where(old, upd * self.cfg.adult_lr_factor, upd)
             pop.taste[ids] = np.clip(pop.taste[ids] + upd,
                                      -self.cfg.taste_clip, self.cfg.taste_clip)
         if self.shock_enabled and self._shock_rng is not None:
             self._shock_step(ids, act)
+        if self.cfg.child_protect_ticks > 0 and (
+                self.cfg.child_protect_until <= 0 or self.tick < self.cfg.child_protect_until):
+            c = self.cfg
+            old_mask = pop.age[ids] > c.child_protect_ticks
+            young = ids[~old_mask]
+            low = young[pop.E[young] < c.child_floor]
+            need = (c.child_floor - pop.E[low]).astype(np.float64) if low.size else np.zeros(0)
+            add = float(need.sum())
+            if add > 0 and c.child_paid_by_adults:
+                payers = ids[old_mask]
+                surplus = np.maximum(pop.E[payers].astype(np.float64) - c.child_payer_reserve, 0.0)
+                pay = min(add, float(surplus.sum()))
+                if pay > 0:
+                    pop.E[payers] -= (surplus * (pay / surplus.sum())).astype(pop.E.dtype)
+                need = need * (pay / add)
+                add = pay
+            if low.size and add > 0:
+                pop.E[low] += need.astype(pop.E.dtype)
+            self.child_injected.append(add)
+        if self.yoked_schedule is not None:
+            k = len(self.yoked_given)
+            amount = float(self.yoked_schedule[k]) if k < len(self.yoked_schedule) else 0.0
+            given = 0.0
+            if amount > 0 and ids.size:
+                before = pop.E[ids].copy()
+                pop.E[ids] = np.minimum(pop.E[ids] + amount / ids.size, self.cfg.e_max)
+                given = float((pop.E[ids] - before).sum())
+            self.yoked_given.append(given)
         if self.cfg.hebbian and self.tick % self.cfg.hebb_every == 0:
             mod = np.ones(ids.size, dtype=np.float32)
             if self.cfg.hebb_modulated:
