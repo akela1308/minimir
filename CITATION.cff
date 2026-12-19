@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this code, data or results, please cite the work below (GitHub shows it under Cite this repository). The code is MIT; report texts, preregistrations and data are CC BY 4.0, see LICENSE. Version 1.2.0-econ adds the economics experiments ECON-1 and ECON-2 (pages docs/econ1.html and docs/econ2.html). The artificial-life protocol N4-v1 is version 1.1.0-protocol-n4, DOI 10.5281/zenodo.24544016; protocol B1-100k-v1 is version 1.0.1-protocol-b, DOI 10.5281/zenodo.23729180."
+message: "If you use this code, data or results, please cite the work below (GitHub shows it under Cite this repository). The code is MIT; report texts, preregistrations and data are CC BY 4.0, see LICENSE. Version 1.2.1-econ adds English translations of the preregistrations and reports; version 1.2.0-econ adds the economics experiments ECON-1 and ECON-2 (pages docs/econ1.html and docs/econ2.html). The artificial-life protocol N4-v1 is version 1.1.0-protocol-n4, DOI 10.5281/zenodo.24544016; protocol B1-100k-v1 is version 1.0.1-protocol-b, DOI 10.5281/zenodo.23729180."
 title: "mini-world (minimir): preregistered experiments on artificial life and on model economies for AI agents. Experiments ECON-1 and ECON-2"
 type: software
 authors:
@@ -15,7 +15,7 @@ doi: 10.5281/zenodo.25401702
 identifiers:
   - type: doi
     value: 10.5281/zenodo.25401702
-    description: "Release v1.2.0-econ (experiments ECON-1 and ECON-2, this version)"
+    description: "Release v1.2.0-econ (experiments ECON-1 and ECON-2)"
   - type: doi
     value: 10.5281/zenodo.23713552
     description: "All versions (resolves to the latest release)"
@@ -28,7 +28,7 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.23713553
     description: "Release v1.0-protocol-b (archived original)"
-version: "1.2.0-econ"
+version: "1.2.1-econ"
 date-released: "2026-12-19"
 keywords:
   - agent-based computational economics
@@ -50,6 +50,6 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0009-4880-2153"
   year: 2026
   month: 12
-  version: "1.2.0"
+  version: "1.2.1"
   doi: 10.5281/zenodo.25401702
   url: "https://minimir.ilinmaks.com/econ2.html"
