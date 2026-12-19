@@ -11,8 +11,11 @@ authors:
 repository-code: "https://github.com/akela1308/minimir"
 url: "https://minimir.ilinmaks.com/"
 license: MIT
-doi: 10.5281/zenodo.23713552
+doi: 10.5281/zenodo.25401702
 identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25401702
+    description: "Release v1.2.0-econ (experiments ECON-1 and ECON-2, this version)"
   - type: doi
     value: 10.5281/zenodo.23713552
     description: "All versions (resolves to the latest release)"
@@ -48,5 +51,5 @@ preferred-citation:
   year: 2026
   month: 12
   version: "1.2.0"
-  doi: 10.5281/zenodo.23713552
+  doi: 10.5281/zenodo.25401702
   url: "https://minimir.ilinmaks.com/econ2.html"
