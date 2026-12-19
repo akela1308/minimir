@@ -1,19 +1,24 @@
 {
-  "title": "How much learning does it take to survive a change: evolutionary rescue by standing variation in learning rate, and a milder change that is harder to survive. A preregistered artificial-life experiment (mini-world, protocol N4-v1)",
+  "title": "A wealth levy, a guaranteed minimum and the position of the levy threshold in model economies for AI agents: two preregistered numerical experiments (mini-world, ECON-1 and ECON-2)",
   "upload_type": "software",
-  "description": "<p>Report, preregistration, code and raw data of protocol N4-v1 of the mini-world (minimir) project, a small artificial-life world for preregistered experiments on the evolution of learning. A population of simple learning agents faces one abrupt reversal of which of two food colours is nutritious and which is poisonous. Each of 150 worlds was run once up to the tick before the reversal and then copied 26 times, each copy receiving a single intervention on the learning rate of its individuals, on the spread of that rate, or on the strength of the poison. The outcome is survival of the population 12,000 ticks later. Four criteria and one validity check were frozen on 20 November 2026, before the first confirmatory run, after each had been tested on synthetic data with and without an effect.</p><p>Results: two hypotheses confirmed, one undetermined. A spread of learning rates rescues populations whose median individual learns too slowly (0 of 150 worlds survive with no spread, 134 of 150 with the widest; difference 0.893, 95% CI 0.840 to 0.940). A milder poison rescues fewer worlds, the opposite of what classical rescue theory predicts (0.445 against 0.582 on middle rates; difference -0.137, 95% CI -0.170 to -0.105). That each world has its own threshold stayed undetermined under the declared rule. With learning switched off no world survived. The report is REPORT_N4_EN.md (English) and REPORT_N4.md (Russian); the frozen preregistration is PREREGISTRATION_N4.md; raw results are in runs/n4/protocol_n4.jsonl and the single reading in runs/n4/reading_n4.json.</p><p>This release also contains the earlier closed protocols of the project: protocol B1-100k-v1 (report REPORT_B_EN.md, erratum of 28 October 2026) and protocol A.</p><p>Page of the experiment: https://minimir.ilinmaks.com/n4.html</p>",
+  "description": "<p>Code, raw data, frozen preregistrations and reports of the first two experiments of the economics branch of the mini-world (minimir) project. The branch studies rules for the internal currency of a world inhabited by AI agents. Both experiments were preregistered: hypotheses, conditions and refutation criteria were fixed with SHA-256 checksums before the confirmatory run, the data were read once, and the criteria are computed by the program. Language models were not used in either experiment.</p><p><b>ECON-1.</b> A random pairwise exchange model with a multiplicative stake (yard-sale model), 200 residents, 1000 days, 100 runs per condition. A daily 10% levy on holdings above a threshold and a top-up of every balance to a guaranteed minimum, acting together, bring the system to a stationary state: with a threshold of 60 and a minimum of 12 the Gini coefficient settles at 0.345 (95% interval across runs 0.340 to 0.350) and the money supply is constant. Either rule alone fails: the minimum alone inflates the money supply 1.66 times between mid-run and the end, the levy alone shrinks it to 0.58 and the Gini coefficient reaches 0.909. The levy threshold sets inequality monotonically, from 0.200 at a threshold of 20 to 0.504 at 200. Page: https://minimir.ilinmaks.com/econ1.html</p><p><b>ECON-2.</b> A babysitting co-operative model with 200 heterogeneous residents, each with a reserve and a saturation level above which they stop providing services; 20 combinations of minimum and threshold, two starting money supplies, 100 runs per condition. All three hypotheses were confirmed. With a threshold 1.5 or 2 times the minimum the share of fulfilled requests does not depend on the starting money supply (largest difference 0.0015). With a threshold 5 times the minimum an economy that starts with abundant money stays stalled (0.00 fulfilled for minimums 3 to 6). In the best combinations 98.9 to 100% of requests are fulfilled at a levy of 0.05 to 0.20 units per service. Descriptively, every stall occurs where the threshold reaches the highest saturation level of the residents: the levy threshold must lie below the level at which residents stop working. Page: https://minimir.ilinmaks.com/econ2.html</p><p>Files: econ1/ and econ2/ hold the programs (econ1.py, econ2.py), the frozen preregistrations (PREREGISTRATION_ECON1.md, PREREGISTRATION_ECON2.md, in Russian), the checksum records (FREEZE_ECON1.txt, FREEZE_ECON2.txt), the reports (REPORT_ECON1.md, REPORT_ECON2.md, in Russian) and the raw results in JSON. The English texts of both experiments are docs/econ1.html and docs/econ2.html. The release also contains the earlier closed artificial-life protocols of the project (N4-v1, B1-100k-v1, A).</p>",
   "creators": [
     {
       "name": "Ilin, Maksim",
-      "affiliation": "Independent researcher, Zagreb, Croatia"
+      "affiliation": "Independent researcher, Zagreb, Croatia",
+      "orcid": "0009-0009-4880-2153"
     }
   ],
   "keywords": [
-    "artificial life",
-    "evolutionary rescue",
-    "standing variation",
-    "evolution of learning",
-    "lifetime plasticity",
+    "agent-based computational economics",
+    "AI agents",
+    "yard-sale model",
+    "babysitting co-op",
+    "wealth inequality",
+    "Gini coefficient",
+    "guaranteed minimum income",
+    "wealth levy",
+    "money supply",
     "preregistration",
     "agent-based simulation",
     "open science"
@@ -23,7 +28,13 @@
   "language": "eng",
   "related_identifiers": [
     {
-      "identifier": "https://minimir.ilinmaks.com/n4.html",
+      "identifier": "https://minimir.ilinmaks.com/econ1.html",
+      "relation": "isDocumentedBy",
+      "resource_type": "publication-report",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://minimir.ilinmaks.com/econ2.html",
       "relation": "isDocumentedBy",
       "resource_type": "publication-report",
       "scheme": "url"
@@ -34,18 +45,30 @@
       "scheme": "url"
     },
     {
-      "identifier": "10.5281/zenodo.23729180",
-      "relation": "continues",
-      "resource_type": "publication-report",
-      "scheme": "doi"
-    },
-    {
-      "identifier": "10.1371/journal.pcbi.1011840",
+      "identifier": "10.1511/2002.33.3291",
       "relation": "references",
       "resource_type": "publication-article",
       "scheme": "doi"
+    },
+    {
+      "identifier": "10.1142/S0129183102003905",
+      "relation": "references",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/s100510070114",
+      "relation": "references",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:1511.00770",
+      "relation": "references",
+      "resource_type": "publication-article",
+      "scheme": "arxiv"
     }
   ],
-  "version": "1.1.0-protocol-n4",
-  "notes": "Protocol N4-v1 is closed: frozen on 20 November 2026 (commit 944e88d), computed and read once on 21 November 2026 (commit 9f1706e). Report texts, preregistrations and data in runs/ are CC BY 4.0, see LICENSE. Protocol B1-100k-v1 remains archived as version 1.0.1-protocol-b, DOI 10.5281/zenodo.23729180."
+  "version": "1.2.0-econ",
+  "notes": "ECON-1 (protocol ECON1-v1) was frozen on 17 December 2026 at 22:50:42 UTC and ECON-2 (protocol ECON2-v1) on 18 December 2026 at 16:57:08 UTC, both before their confirmatory runs; checksums are in econ1/FREEZE_ECON1.txt and econ2/FREEZE_ECON2.txt. Report texts, preregistrations and data are CC BY 4.0, code is MIT, see LICENSE. Protocol N4-v1 remains archived as version 1.1.0-protocol-n4, DOI 10.5281/zenodo.24544016."
 }
